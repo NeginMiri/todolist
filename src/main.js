@@ -5,8 +5,8 @@ const itemsLeft = document.getElementById("item-left");
 const clear = document.getElementById("clean");
 const tasks = [];
 addTask.addEventListener("click", () => {
-  const taskValue = taskInput.Value;
-  if (taskInput.Value === "" || taskInput.Value === " ") {
+  const taskValue = taskInput.value;
+  if (taskInput.value === "" || taskInput.value === " ") {
     return;
   }
   tasks.push(taskValue);
@@ -16,7 +16,7 @@ addTask.addEventListener("click", () => {
     <li style="padding:16px">${tasks[i]}</li>
     `
   }
-  taskInput.Value = "";
+  taskInput.value = "";
   itemsLeft.innerText = `${tasks.length} items left`;
 });
 clear.addEventListener("click", () => {
