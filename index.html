@@ -12,18 +12,73 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-<link rel="stylesheet" href="./src/style.css">
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body class="h-[100vh] bg-[rgb(241, 243, 245);] justify-center items-center font[sans-serif;] flex">
-<div class="flex w-[500px] bg-[rgb(255, 255, 255);] ">
- <header class="flex-col bg-[#7749f8] text-white w-[500px] shadow-[rgba(0, 0, 0, 0.1) 0px 10px 25px;] rounded-t-[12px]">
-  <h1 class="text-[24px] font-bold mt-[5px]">
-    <i class="fas fa-check-circle"></i>
-    My Tasks
-  </h1>
-  <p>Saturday, Feb 7</p>
- </header>
-</div>
+  <body
+    class="h-[100vh] bg-[#f1f3f5] justify-center items-center font[sans-serif;] flex"
+  >
+    <div class="flex-col w-[500px] bg-[rgb(255, 255, 255);]">
+      <header
+        class="flex-col bg-[#7749f8] text-white w-[500px] shadow-[rgba(0, 0, 0, 0.1) 0px 10px 25px;] rounded-t-[12px] pb-[15px] pt-[15px]"
+      >
+        <h1 class="text-[24px] font-bold">
+          <i class="fas fa-check-circle ml-[20px]"></i>
+          My Tasks
+        </h1>
+        <p class="ml-[20px]">Saturday, Feb 7</p>
+      </header>
+      <main>
+        <div
+          class="flex bg-[#f8f9fa] pb-[20px] pt-[20px] pl-[25px] pr-[25px] align-center justify-center gap-[10px] border-b-1 border-[#e9ecef]"
+        >
+          <input id="task-input"
+            class="border-1 border-[#dee2e6] text-[1rem] pb-[12px] pt-[12px] pl-[15px] pr-[15px] bg-[white] rounded-[6px] w-[380px] transition-all focus:border-[#7749f8] focus:ring-2 focus:ring-[#9775fa] focus:ring-opacity-50 outline-none"
+            type="text"
+            placeholder="What do you need to do?"
+          />
+          <button id="add-task"
+            class="bg-[#7749f8] text-white w-[48px] h-[48px] rounded-[6px] hover:bg-[#9775fa] cursor-pointer"
+          >
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+        <div
+          class="flex gap-[20px] pb-[15px] pt-[15px] pl-[25px] pr-[25px] bg-white border-b-1 border-[#e9ecef]"
+        >
+          <span
+            onclick="this.toggleAttribute('data-active')"
+            class="cursor-pointer text-[#868e96] hover:text-[#7749f8] relative pb-2 data-[active]:after:absolute data-[active]:after:left-0 data-[active]:after:bottom-0 data-[active]:after:h-[2px] data-[active]:after:w-full data-[active]:after:bg-purple-600"
+            >All</span
+          >
+          <span
+            onclick="this.toggleAttribute('data-active')"
+            class="cursor-pointer text-[#868e96] hover:text-[#7749f8] relative pb-2 data-[active]:after:absolute data-[active]:after:left-0 data-[active]:after:bottom-0 data-[active]:after:h-[2px] data-[active]:after:w-full data-[active]:after:bg-purple-600"
+            >Active</span
+          >
+          <span
+            onclick="this.toggleAttribute('data-active')"
+            class="cursor-pointer text-[#868e96] hover:text-[#7749f8] relative pb-2 data-[active]:after:absolute data-[active]:after:left-0 data-[active]:after:bottom-0 data-[active]:after:h-[2px] data-[active]:after:w-full data-[active]:after:bg-purple-600"
+            >Completed</span
+          >
+        </div>
+        <div
+          class="flex pt-[15px] pb-[50px] bg-white border-b-1 border-[#e9ecef] justify-center align-center"
+        >
+          <ul id="todos-list">
+            <li>
+              <input type="checkbox">
+              <span></span>
+            </li>
+          </ul>
+        </div>
+      </main>
+      <footer
+        class="bg-[#f8f9fa] flex justify-between align-center pt-[15px] pb-[15px] pr-[25px] pl-[25px] text-[#868e96]"
+      >
+        <p id="item-left">0 items left</p>
+        <button id="clean" class="cursor-pointer hover:text-[red]">Clear completed</button>
+      </footer>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
